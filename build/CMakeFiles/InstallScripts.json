@@ -1,0 +1,9 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/mith/AProject/CHAT/build/cmake_install.cmake",
+		"/home/mith/AProject/CHAT/build/src/cmake_install.cmake",
+		"/home/mith/AProject/CHAT/build/src/server/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
