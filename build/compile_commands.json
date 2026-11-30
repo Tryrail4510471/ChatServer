@@ -1,0 +1,68 @@
+[
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/chatserver.cpp.o -c /home/mith/AProject/CHAT/src/server/chatserver.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/chatserver.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/chatserver.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/chatservice.cpp.o -c /home/mith/AProject/CHAT/src/server/chatservice.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/chatservice.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/chatservice.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/main.cpp.o -c /home/mith/AProject/CHAT/src/server/main.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/main.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/main.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/db/db.cpp.o -c /home/mith/AProject/CHAT/src/server/db/db.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/db/db.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/db/db.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/model/friendmodel.cpp.o -c /home/mith/AProject/CHAT/src/server/model/friendmodel.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/model/friendmodel.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/model/friendmodel.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/model/groupmodel.cpp.o -c /home/mith/AProject/CHAT/src/server/model/groupmodel.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/model/groupmodel.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/model/groupmodel.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/model/groupuser.cpp.o -c /home/mith/AProject/CHAT/src/server/model/groupuser.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/model/groupuser.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/model/groupuser.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/model/offlinemessagemodel.cpp.o -c /home/mith/AProject/CHAT/src/server/model/offlinemessagemodel.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/model/offlinemessagemodel.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/model/offlinemessagemodel.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/model/usermodel.cpp.o -c /home/mith/AProject/CHAT/src/server/model/usermodel.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/model/usermodel.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/model/usermodel.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/server/CMakeFiles/ChatServer.dir/redis/redis.cpp.o -c /home/mith/AProject/CHAT/src/server/redis/redis.cpp",
+  "file": "/home/mith/AProject/CHAT/src/server/redis/redis.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/server/CMakeFiles/ChatServer.dir/redis/redis.cpp.o"
+},
+{
+  "directory": "/home/mith/AProject/CHAT/build",
+  "command": "/usr/bin/c++ -I/home/mith/AProject/CHAT/include -I/home/mith/AProject/CHAT/include/server -I/home/mith/AProject/CHAT/include/server/db -I/home/mith/AProject/CHAT/include/server/model -I/home/mith/AProject/CHAT/include/server/redis -I/home/mith/AProject/CHAT/thirdparty -g -g -o src/client/CMakeFiles/ChatClient.dir/main.cpp.o -c /home/mith/AProject/CHAT/src/client/main.cpp",
+  "file": "/home/mith/AProject/CHAT/src/client/main.cpp",
+  "output": "/home/mith/AProject/CHAT/build/src/client/CMakeFiles/ChatClient.dir/main.cpp.o"
+}
+]

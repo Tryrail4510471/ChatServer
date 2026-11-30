@@ -40,7 +40,7 @@ bool Redis::connect()
         return false;
     }
 
-    // 在单独的线程中, 监听通道上的时间, 有消息给业务层进行上报
+    // 在单独的线程中, 监听通道上的事件, 有消息给业务层进行上报
     thread t([&]() {
         observer_channel_message();
     });
@@ -71,9 +71,9 @@ bool Redis::subscribe(int channel)
     // 通道消息的接收专门在observer_channel_message函数中的独立线程中进行
     // 只负责发送命令, 不阻塞接收redis_server相应消息, 负责和notifyMsg线程抢占响应资源
     // redisReply *reply = (redisReply*)rediscommand(_subscribe_context, "SUBSCRIBE %d", channel);
-    if (REDIS_ERR == redisAppendCommand(this->_subscribe_context, "SUBSCRIBE %d", channel));
+    if (REDIS_ERR == redisAppendCommand(this->_subscribe_context, "SUBSCRIBE %d", channel))
     {
-        cerr << "subscribe command failed!" << endl;
+        cerr << "subscribe command failed! 命令写入客户端输出缓冲区失败" << REDIS_ERR << endl;
         return false;
     }
     // redisBufferWrite可以循环发送缓冲区, 直到缓冲区发送数据完毕(done被置为1)
@@ -82,7 +82,7 @@ bool Redis::subscribe(int channel)
     {
         if (REDIS_ERR == redisBufferWrite(this->_subscribe_context, &done))
         {
-            cerr << "subscribe command faild!" << endl;
+            cerr << "subscribe command faild! 把缓冲区数据真正 write 到 socket 发送给 Redis 服务端时失败" << endl;
             return false;
         }
     }
@@ -95,10 +95,10 @@ bool Redis::subscribe(int channel)
 bool Redis::unsubscribe(int channel)
 {
 
-    if (REDIS_ERR == redisAppendCommand(this->_subscribe_context, "UNSUBSCRIBE %d", channel));
+    if (REDIS_ERR == redisAppendCommand(this->_subscribe_context, "UNSUBSCRIBE %d", channel))
     {
         //命令写入客户端输出缓冲区失败
-        cerr << "unsubscribe command failed!" << endl;
+        cerr << "unsubscribe command failed! 命令写入客户端输出缓冲区失败" << endl;
         return false;
     }
     // redisBufferWrite可以循环发送缓冲区, 直到缓冲区发送数据完毕(done被置为1)
@@ -108,7 +108,7 @@ bool Redis::unsubscribe(int channel)
         // 把缓冲区数据真正 write 到 socket 发送给 Redis 服务端时失败
         if (REDIS_ERR == redisBufferWrite(this->_subscribe_context, &done))
         {
-            cerr << "unsubscribe command faild!" << endl;
+            cerr << "unsubscribe command failed! 把缓冲区数据真正 write 到 socket 发送给 Redis 服务端时失败" << endl;
             return false;
         }
     }
@@ -120,12 +120,13 @@ bool Redis::unsubscribe(int channel)
 void Redis::observer_channel_message()
 {
     redisReply *reply = nullptr;
+    // 一直阻塞在 redisGetReply 上等待消息
     while (REDIS_OK == redisGetReply(this->_subscribe_context, (void**)&reply))
     {
         // 订阅接受到的消息是一个带三元素的数组
         if (reply != nullptr && reply->element[2] != nullptr && reply->element[2]->str != nullptr)
         {
-            // 给业务层上报通道上发生的消息
+            // 给业务层上报通道上发生的消息handleRedisSubscribeMessage( int, string) 
             _notify_message_handler(atoi(reply->element[1]->str), reply->element[2]->str);
         }
 

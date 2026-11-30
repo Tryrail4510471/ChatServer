@@ -1,6 +1,7 @@
 #ifndef CHATSERVICE_H
 #define CHATSERVICE_H
 
+#include "redis.hpp"
 #include "groupmodel.hpp"
 #include "friendmodel.hpp"
 #include "usermodel.hpp"
@@ -49,6 +50,9 @@ public:
     void clientCloseException(const TcpConnectionPtr &conn);
     // 服务器异常,业务重置方法
     void reset();
+    
+    // redis的回调方法
+    void handleRedisSubscribeMessage(int userid, string msg);
 
 
 
@@ -72,6 +76,8 @@ private:
     OfflineMsgModel _offlineMsgModel;
     FriendModel _friendModel;
     GroupModel _groupModel;
+
+    Redis _redis;
 };
 
 #endif

@@ -2,6 +2,7 @@
 #include "groupmodel.hpp"
 #include "public.hpp"
 
+#include <iostream>
 #include <muduo/base/Logging.h>
 #include <vector>
 #include <map>
@@ -26,6 +27,12 @@ ChatService::ChatService()
     _msgHandlerMap.insert({CREATE_GROUP_MSG, std::bind(&ChatService::createGroup, this, _1, _2, _3)});
     _msgHandlerMap.insert({ADD_GROUP_MSG, std::bind(&ChatService::addGroup, this, _1, _2, _3)});
     _msgHandlerMap.insert({GROUP_CHAT_MSG, std::bind(&ChatService::groupChat, this, _1, _2, _3)});
+
+    if (_redis.connect())
+    {
+        // 设置上报消息的回调
+        _redis.init_notify_handler(std::bind(&ChatService::handleRedisSubscribeMessage, this, _1, _2));
+    }
 }
 
 // 服务器异常,业务重置方法
@@ -84,6 +91,9 @@ void ChatService::login(const TcpConnectionPtr& conn, json &js, Timestamp time)
             // 登陆成功, 更新用户状态信息
             user.setState("online");
             _userModel.updateState(user);
+
+            // 登陆成功, 向redis订阅channel(id)
+            _redis.subscribe(id);
 
             json response;
             response["msgid"] = LOGIN_MSG_ACK;
@@ -200,6 +210,7 @@ void ChatService::oneChat(const TcpConnectionPtr &conn, json& js, Timestamp time
 {
     int toid = js["to"].get<int>();
 
+    // toid用户可能不在同一服务器
     {
         lock_guard<mutex> lock(_connMutex);
         auto it = _userConnMap.find(toid);
@@ -209,6 +220,15 @@ void ChatService::oneChat(const TcpConnectionPtr &conn, json& js, Timestamp time
             it->second->send(js.dump());
             return;
         }
+    }
+
+    // 向redis查询toid是否在其他服务器上在线
+    User user = _userModel.query(toid);
+    if (user.getState() == "online")
+    {
+        cout << "[chat] redis query user " << toid << endl;
+        _redis.publish(toid, js.dump());
+        return;
     }
 
     // toid不在线, 存储离线消息
@@ -230,6 +250,9 @@ void ChatService::loginout(const TcpConnectionPtr &conn, json& js, Timestamp tim
         }
     }
 
+    // 用户注销, 相当于就是下线, 在redis中取消订阅通道
+    _redis.unsubscribe(userid);
+
     // 更新用户的状态
     User user(userid, "", "", "offline");
     _userModel.updateState(user);
@@ -245,12 +268,15 @@ void ChatService::clientCloseException(const TcpConnectionPtr &conn)
             if (it->second == conn)
             {
                 // 从connmap表删除用户的连接信息
-                user.setId(it->first);
+                user.setId(it->first);      // 蛇毒退出用户的id号
                 _userConnMap.erase(it);
                 break;
             }
         }
     }
+
+    // 用户注销, 相当于就是下线, 在redis中取消订阅通道
+    _redis.unsubscribe(user.getId());
 
     // 更新用户的状态信息
     if (user.getId() != -1)
@@ -313,8 +339,34 @@ void ChatService::groupChat(const TcpConnectionPtr &conn, json& js, Timestamp ti
         }
         else
         {
-            // 存储离线群消息
-            _offlineMsgModel.insert(id, js.dump());
+            // 向redis查询toid是否在线
+            User user = _userModel.query(id);
+            if (user.getState() == "online")
+            {
+                cout << "[groupchat] redis query user " << id << endl;
+                _redis.publish(id, js.dump());
+            }
+            else
+            {
+                // 存储离线群消息
+                _offlineMsgModel.insert(id, js.dump());
+            }
         }
     }
+}
+
+// redis回调函数: 从redis消息队列中获取订阅的消息
+void ChatService::handleRedisSubscribeMessage(int userid, string msg)
+{
+    lock_guard<mutex> lock(_connMutex);
+    auto it = _userConnMap.find(userid);
+    if (it != _userConnMap.end())
+    {
+        // 原封不动发送json序列化对象msg
+        it->second->send(msg);
+        return;
+    }
+
+    // 存储该用户的离线消息
+    _offlineMsgModel.insert(userid, msg);
 }
