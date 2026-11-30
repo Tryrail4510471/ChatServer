@@ -19,9 +19,13 @@ ChatService* ChatService::instance()
 ChatService::ChatService()
 {
     _msgHandlerMap.insert({LOGIN_MSG, std::bind(&ChatService::login, this, _1, _2, _3)});
+    _msgHandlerMap.insert({LOGINOUT_MSG, std::bind(&ChatService::loginout, this, _1, _2, _3)});
     _msgHandlerMap.insert({REG_MSG, std::bind(&ChatService::reg, this, _1, _2, _3)});
     _msgHandlerMap.insert({ONE_CHAT_MSG, std::bind(&ChatService::oneChat, this, _1, _2, _3)});
     _msgHandlerMap.insert({ADD_FRIEND_MSG, std::bind(&ChatService::addFriend, this, _1, _2, _3)});
+    _msgHandlerMap.insert({CREATE_GROUP_MSG, std::bind(&ChatService::createGroup, this, _1, _2, _3)});
+    _msgHandlerMap.insert({ADD_GROUP_MSG, std::bind(&ChatService::addGroup, this, _1, _2, _3)});
+    _msgHandlerMap.insert({GROUP_CHAT_MSG, std::bind(&ChatService::groupChat, this, _1, _2, _3)});
 }
 
 // 服务器异常,业务重置方法
@@ -111,10 +115,38 @@ void ChatService::login(const TcpConnectionPtr& conn, json &js, Timestamp time)
                 }
                 response["friends"] = vec2;
             }
+    
+            // 查询群组信息并返回
+            vector<Group> groupuserVec = _groupModel.queryGroups(id);
+            if (!groupuserVec.empty())
+            {
+                vector<string> groupV;
+                for(Group &group : groupuserVec)
+                {
+                    json grpjson;
+                    grpjson["id"] = group.getId();
+                    grpjson["groupname"] = group.getName();
+                    grpjson["groupdesc"] = group.getDesc();
+                    
+                    // 查询每个群组中的每个用户
+                    vector<string> userV;
+                    for (GroupUser &user : group.getUsers())
+                    {
+                        json js;
+                        js["id"] = user.getId();
+                        js["name"] = user.getName();
+                        js["state"] = user.getState();
+                        js["role"] = user.getRole();
+                        userV.push_back(js.dump());
+                    }
+                    grpjson["users"] = userV;           // 保存到user字段
+                    groupV.push_back(grpjson.dump());
+                }
 
-            conn->send(response.dump());
+                response["groups"] = groupV;
+                conn->send(response.dump()); 
+            }
         }
-
     }
     else
     {
@@ -122,7 +154,7 @@ void ChatService::login(const TcpConnectionPtr& conn, json &js, Timestamp time)
         json response;
         response["msgid"] = LOGIN_MSG_ACK;
         response["errno"] = 1;
-        response["errmsg"] = "用户名或密码错误";
+        response["errmsg"] = "帐号或密码错误";
         conn->send(response.dump());
     }
 }
@@ -181,6 +213,26 @@ void ChatService::oneChat(const TcpConnectionPtr &conn, json& js, Timestamp time
 
     // toid不在线, 存储离线消息
     _offlineMsgModel.insert(toid, js.dump());
+}
+
+// 处理注销业务
+void ChatService::loginout(const TcpConnectionPtr &conn, json& js, Timestamp time)
+{
+    int userid = js["id"].get<int>();
+
+    // 删除用户的conn链接
+    {
+        lock_guard<mutex> lock(_connMutex);
+        auto it = _userConnMap.find(userid);
+        if(it != _userConnMap.end())
+        {
+            _userConnMap.erase(it);
+        }
+    }
+
+    // 更新用户的状态
+    User user(userid, "", "", "offline");
+    _userModel.updateState(user);
 }
 
 void ChatService::clientCloseException(const TcpConnectionPtr &conn)

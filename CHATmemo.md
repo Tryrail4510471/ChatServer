@@ -74,3 +74,42 @@ quit
 
 添加好友
 {"msgid":6,"id":22,"friendid":23}
+
+
+nginx编译
+tar -xvf nginx
+解决glibc旧版本的bug
+vim src/os/unix/ngx_user.c
+找到第 36 行，注释掉
+cd.current_salt[0] = ~salt[0];
+root下编译tcp负载均衡选项,无视警告错误
+./configure --with-stream  --with-cc-opt="-Wno-error"
+make && make install
+
+检查文件
+cd /usr/local/nginx
+conf/nginx.conf 配置文件
+sbin/nginx 可执行文件
+
+负载均衡配置
+# nginx tcp loadbalance config
+stream { 
+    upstream MyServer {
+        server 127.0.0.1:6000 weight=1 max_fails=3 fail_timeout=30s;    // 心跳监测3次 超时时间30s
+        server 127.0.0.1:6002 weight=1 max_fails=3 fail_timeout=30s;    // 根据服务器的性能和负载来设置权重
+    }
+
+    server {
+        proxy_connect_timeout ls;
+        #proxy_timeout 3s;                                              // 连接3秒后断开,但是在chatserver长连接服务器不需要
+        listen 8000;
+        proxy_pass MyServer;
+        tcp_nodelay on;
+    }
+}
+
+加载新配置启动
+nginx -s reload
+nginx -s stop
+
+redis

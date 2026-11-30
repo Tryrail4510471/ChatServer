@@ -23,7 +23,8 @@
 					"build" : "src",
 					"childIndexes" : 
 					[
-						2
+						2,
+						3
 					],
 					"jsonFile" : "directory-src-Debug-e92d3a436d4a05f96a17.json",
 					"minimumCMakeVersion" : 
@@ -46,6 +47,21 @@
 					"source" : "src/server",
 					"targetIndexes" : 
 					[
+						1
+					]
+				},
+				{
+					"build" : "src/client",
+					"jsonFile" : "directory-src.client-Debug-bf7bfb4851d69aa9ac26.json",
+					"minimumCMakeVersion" : 
+					{
+						"string" : "4.0"
+					},
+					"parentIndex" : 1,
+					"projectIndex" : 0,
+					"source" : "src/client",
+					"targetIndexes" : 
+					[
 						0
 					]
 				}
@@ -58,21 +74,30 @@
 					[
 						0,
 						1,
-						2
+						2,
+						3
 					],
 					"name" : "chat",
 					"targetIndexes" : 
 					[
-						0
+						0,
+						1
 					]
 				}
 			],
 			"targets" : 
 			[
 				{
+					"directoryIndex" : 3,
+					"id" : "ChatClient::@8ca63c80a879d0067daa",
+					"jsonFile" : "target-ChatClient-Debug-3cdd8aaaa1b316dd5f55.json",
+					"name" : "ChatClient",
+					"projectIndex" : 0
+				},
+				{
 					"directoryIndex" : 2,
 					"id" : "ChatServer::@2804e40980a64c7d7ad1",
-					"jsonFile" : "target-ChatServer-Debug-1d3dc07214300484da4d.json",
+					"jsonFile" : "target-ChatServer-Debug-9c25a98f34d400513b49.json",
 					"name" : "ChatServer",
 					"projectIndex" : 0
 				}

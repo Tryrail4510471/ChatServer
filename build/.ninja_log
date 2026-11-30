@@ -1,11 +1,14 @@
 # ninja log v5
-3	16	1795774272452108954	src/server/CMakeFiles/ChatServer.dir/model/groupuser.cpp.o	e54e2755f8429c84
-3	311	1795774272747183150	src/server/CMakeFiles/ChatServer.dir/model/offlinemessagemodel.cpp.o	81196f02d6175bc
-2	321	1795774272756185414	src/server/CMakeFiles/ChatServer.dir/model/friendmodel.cpp.o	7585d6ddb82a609a
-3	352	1795774272788193462	src/server/CMakeFiles/ChatServer.dir/model/usermodel.cpp.o	53487cf6279c5231
-1	361	1795774272796195474	src/server/CMakeFiles/ChatServer.dir/db/db.cpp.o	c9997c4d7df7204e
-2	472	1795774272907223392	src/server/CMakeFiles/ChatServer.dir/model/groupmodel.cpp.o	41a144e14ff9c74
-1	1563	1795774273997497634	src/server/CMakeFiles/ChatServer.dir/main.cpp.o	45afc3a2dd94fadb
-0	2441	1795774274872717870	src/server/CMakeFiles/ChatServer.dir/chatserver.cpp.o	369b0e6e3ded81ea
-0	2534	1795774274962740523	src/server/CMakeFiles/ChatServer.dir/chatservice.cpp.o	5952992832aea7c1
-2534	2770	1795774275201800698	/home/mith/AProject/CHAT/bin/ChatServer	835eeac616586308
+2	20	1796026325887296918	src/server/CMakeFiles/ChatServer.dir/model/groupuser.cpp.o	75bc10e7220380c4
+3	352	1796026326221291437	src/server/CMakeFiles/ChatServer.dir/model/usermodel.cpp.o	2e028a401d450b4c
+1	379	1796026326247291010	src/server/CMakeFiles/ChatServer.dir/model/friendmodel.cpp.o	e9670177c3a05950
+2	446	1796026326314289911	src/server/CMakeFiles/ChatServer.dir/model/offlinemessagemodel.cpp.o	59d78c59e62465dd
+1	462	1796026326331289632	src/server/CMakeFiles/ChatServer.dir/db/db.cpp.o	a48d70688f41f3b4
+2	503	1796026326372288959	src/server/CMakeFiles/ChatServer.dir/model/groupmodel.cpp.o	af0ac6f9cb3449b7
+3	667	1796026326536286267	src/server/CMakeFiles/ChatServer.dir/redis/redis.cpp.o	a18542e56c3e958
+1	1716	1796026327584269066	src/server/CMakeFiles/ChatServer.dir/main.cpp.o	c7947a0667466ab
+0	2577	1796026328440255014	src/server/CMakeFiles/ChatServer.dir/chatserver.cpp.o	d75cd14795f9916c
+1	2664	1796026328527253585	src/server/CMakeFiles/ChatServer.dir/chatservice.cpp.o	df2ed0fc129dbf5c
+2664	2911	1796026328776249497	/home/mith/AProject/CHAT/bin/ChatServer	6a153c9c38de3c61
+3	3367	1796026329226242109	src/client/CMakeFiles/ChatClient.dir/main.cpp.o	d208adeceee3f1d5
+3367	3496	1796026329363239859	/home/mith/AProject/CHAT/bin/ChatClient	f43937b436d8920d
